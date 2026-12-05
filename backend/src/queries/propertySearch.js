@@ -99,7 +99,12 @@ function buildPageQuery(whereSql, orderBy) {
     ${orderBy}`;
 }
 
-// L_Photos is stored as a JSON array in a text column
+// L_Photos is stored as a JSON array in a text column, so mysql2 hands it over
+// as a string. The data isn't clean: 211 rows hold "" instead of "[]", and
+// any row could hold NULL or malformed JSON. A bad value becomes [] rather
+// than throwing, because one broken row must not turn a whole page of search
+// results into a 500. The frontend's parsePhotos also drops entries that
+// aren't http(s) URLs.
 function parsePhotos(raw) {
   if (!raw) return [];
   try {

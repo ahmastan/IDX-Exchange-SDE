@@ -33,6 +33,8 @@ export default function ListingsPage() {
     // (part of the Week 6 debug challenge). This also covers StrictMode
     // running effects twice in development.
     const controller = new AbortController();
+    // Pages are numbered from 1 for people but the API counts rows from 0:
+    // page 3 at 20 per page skips rows 0-39 and starts at offset 40
     const offset = (currentPage - 1) * itemsPerPage;
     fetchProperties(
       { ...filters, ...toSortParams(sort), limit: itemsPerPage, offset },
@@ -146,6 +148,8 @@ export default function ListingsPage() {
           </section>
           <Pagination
             currentPage={currentPage}
+            // Rounded up so a partly filled last page still counts: 41
+            // results at 20 per page is 3 pages, not 2
             totalPages={Math.ceil(data.total / itemsPerPage)}
             onPageChange={goToPage}
           />
