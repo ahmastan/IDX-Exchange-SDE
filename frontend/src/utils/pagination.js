@@ -17,9 +17,15 @@ function range(start, end) {
 export function getPageNumbers(currentPage, totalPages) {
   if (totalPages <= MAX_WITHOUT_ELLIPSIS) return range(1, totalPages);
 
+  // Near the start: pages 1-5 are shown in full. The cutoff is 4, not 5,
+  // because the middle layout below needs currentPage - 1 to be at least 4;
+  // any lower and its first ellipsis would hide only page 2 or nothing.
   if (currentPage <= 4) return [...range(1, 5), ELLIPSIS, totalPages];
 
+  // Near the end: the mirror image, showing the last five pages in full
   if (currentPage >= totalPages - 3) return [1, ELLIPSIS, ...range(totalPages - 4, totalPages)];
 
+  // In the middle: first, last, and the current page with one neighbour on
+  // each side
   return [1, ELLIPSIS, currentPage - 1, currentPage, currentPage + 1, ELLIPSIS, totalPages];
 }
