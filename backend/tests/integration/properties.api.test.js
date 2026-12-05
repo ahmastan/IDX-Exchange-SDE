@@ -1,7 +1,8 @@
 // Runs against the real MySQL database, so Docker must be running.
+// Run with npm run test:integration.
 const request = require("supertest");
-const app = require("../src/app");
-const pool = require("../src/db");
+const app = require("../../src/app");
+const pool = require("../../src/db");
 
 afterAll(() => pool.end());
 
