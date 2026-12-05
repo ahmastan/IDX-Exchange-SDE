@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { formatNumber, formatPrice } from "../utils/format";
 import PropertyImageCarousel from "./PropertyImageCarousel";
@@ -47,3 +48,25 @@ export default function PropertyCard({ property }) {
     </article>
   );
 }
+
+// React 19 no longer checks propTypes at runtime (it ignores them silently),
+// so these document the expected shape rather than enforce it. Numeric RETS
+// columns are nullable, and some arrive as strings, so both are allowed.
+const numeric = PropTypes.oneOfType([PropTypes.number, PropTypes.string]);
+
+PropertyCard.propTypes = {
+  property: PropTypes.shape({
+    L_ListingID: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+    L_Address: PropTypes.string,
+    L_City: PropTypes.string,
+    L_State: PropTypes.string,
+    L_Zip: PropTypes.string,
+    L_SystemPrice: numeric,
+    L_Keyword2: numeric,
+    LM_Dec_3: numeric,
+    LM_Int2_3: numeric,
+    // Normally an array of URLs, but raw rows can hold a JSON string or null;
+    // parsePhotos handles every shape
+    L_Photos: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.string), PropTypes.string]),
+  }).isRequired,
+};
