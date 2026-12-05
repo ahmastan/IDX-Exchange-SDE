@@ -30,5 +30,14 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.js"],
+    // npm run test:coverage. Measures application code only; the run fails if
+    // statements or lines drop below the 70% target.
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{js,jsx}"],
+      exclude: ["src/**/*.test.{js,jsx}", "src/test/**", "src/main.jsx"],
+      reporter: ["text", "html"],
+      thresholds: { statements: 70, lines: 70 },
+    },
   },
 });
